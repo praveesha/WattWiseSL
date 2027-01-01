@@ -1,0 +1,103 @@
+# WattWise SL
+
+**An Explainable Machine Learning Application for Household Electricity Consumption Forecasting and Energy Behaviour Intelligence in Sri Lanka.**
+
+University Machine Learning & Pattern Recognition project. Supervised regression: given a household's recent monthly electricity consumption (kWh), predict its consumption for the next month.
+
+> **Status:** data pipeline, baseline, CatBoost model and evaluation are complete. SHAP explainability, the Streamlit app, Docker/Hugging Face deployment and CI are in progress.
+> **Public app:** _link will be added after deployment_
+
+## Problem statement
+
+Target: next-month household electricity consumption in kWh (not the bill, tariffs, theft, or national demand).
+Features (past observations only): `lag_1`, `lag_2`, `lag_3`, rolling mean and std of the last 3 months, and a sine/cosine encoding of the target calendar month. The same `compute_features` function is used for training and inference (`src/features.py`).
+
+## Dataset
+
+LIRNEasia *Sri Lankan Residential Electricity Consumption* (non-smart-meter monthly data), licence **CC BY 4.0**.
+
+- Zenodo: https://zenodo.org/records/15023048
+- GitHub: https://github.com/LIRNEasia/SL_electricity_consumption
+- Kaggle: https://www.kaggle.com/datasets/lirneasia/sri-lankan-residential-electricity-consumption
+
+Verified by `scripts/inspect_data.py` (see `reports/data_inspection.json`): 4,063 households x 25 month-end dates (2022-10-31 to 2024-10-31), 101,575 rows, no duplicates, 590 blank consumption values, 57 values with thousands separators (`"1,159"`), 2,332 zeros. The dataset documentation says 20 months and "KW"; the file has 25 months, and the values are assumed to be monthly kWh. Coverage is limited to the LECO service area and is **not nationally representative**. The raw CSV is not stored in this repository; download it with the script below.
+
+## Method
+
+- **Split (chronological, no random split):** train on targets Jan 2023-Apr 2024, validate May-Jul 2024, test Aug-Oct 2024. Final models are refit on train+val; the test block is never used for fitting or tuning.
+- **Baseline:** `DecisionTreeRegressor` (grid over depth and leaf size, selected on validation MAE).
+- **Advanced model:** `CatBoostRegressor`, tuned with Optuna (40 trials, validation MAE, early stopping). An alternative relative target (ratio to the 3-month mean) was also tried and rejected on validation.
+- **Extra reference forecasts:** persistence (last month) and mean of the last 3 months.
+- **No silent data removal:** every cleaning and row-dropping step is counted in `reports/data_quality.json`.
+
+## Results (test set, 12,056 rows)
+
+| Model | MAE (kWh) | RMSE | R² |
+|---|---|---|---|
+| Persistence (last month) | 18.21 | 49.28 | 0.862 |
+| Mean of last 3 months | 18.90 | 45.66 | 0.881 |
+| DecisionTree (baseline) | 19.69 | 47.26 | 0.873 |
+| CatBoost (tuned) | 18.77 | 49.83 | 0.859 |
+
+Honest reading:
+- CatBoost improves on the DecisionTree baseline in MAE (difference -0.92 kWh, 95% household-level bootstrap CI -1.43 to -0.23).
+- Its MAE is **not** significantly different from the persistence forecast (CI -0.06 to +1.38 for CatBoost minus persistence), and its RMSE/R² are not better than the simpler references. Month-to-month consumption is highly autocorrelated (lag-1 r = 0.93), so naive forecasts are strong.
+- The test window covers 3 months, so it does not span a full seasonal cycle.
+- A household-holdout check (813 unseen households) gave similar accuracy to seen households. Full numbers are in `reports/evaluation.json`.
+
+## Setup
+
+```bash
+python3.11 -m venv .venv && source .venv/bin/activate
+pip install -r requirements-dev.txt
+python scripts/download_data.py      # fetches ~2 MB from Zenodo, verifies the checksum
+python scripts/inspect_data.py       # data quality report -> reports/data_inspection.json
+python -m src.train                  # tune + train -> models/, reports/
+python -m src.evaluate               # test metrics, plots -> reports/
+pytest -q tests
+```
+
+`models/decision_tree.joblib` is git-ignored; `python -m src.train` recreates it.
+
+## Repository structure
+
+```
+configs/config.yaml     seeds, split, search budgets
+scripts/                download_data.py, inspect_data.py
+src/data.py             loading, validation, cleaning (counted, never silent)
+src/features.py         shared feature definitions (training == inference)
+src/split.py            chronological and household-holdout splits
+src/train.py            baseline + Optuna-tuned CatBoost
+src/evaluate.py         metrics, bootstrap CIs, holdout check, figures
+tests/                  unit tests
+models/                 CatBoost .cbm, feature schema, selected hyperparameters
+reports/                data, training and evaluation outputs
+```
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Zenodo CSV] --> B[data.py: clean and validate]
+    B --> C[features.py: lags, rolling, cyclical month]
+    C --> D[train.py: DecisionTree, CatBoost + Optuna]
+    D --> E[models/ .cbm + schema]
+    E --> F[evaluate.py: chronological test, holdout]
+    E --> G[Streamlit app - planned]
+    C --> G
+```
+
+## Limitations
+
+- Non-smart-meter data from LECO areas only; not representative of all Sri Lankan households.
+- Unit (kWh) is assumed from context; the dataset documentation is inconsistent.
+- Predicts consumption, not the official bill. Forecasts are estimates.
+- Feature importance is not causal.
+
+## Planned
+
+SHAP explanations, Streamlit app, Dockerfile, Hugging Face dataset/model/Space repositories (`praveesha/wattwise-sl-*`), GitHub Actions CI.
+
+## Attribution
+
+Dataset: LIRNEasia, *Residential Electricity Consumption: Dataset Combining Multi-round Longitudinal Surveys and Energy Provider Data*, CC BY 4.0.
