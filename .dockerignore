@@ -1,0 +1,15 @@
+.git
+.github
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+data
+tests
+scripts
+models/decision_tree.joblib
+reports/train.log
+reports/optuna_trials_*.csv
+reports/decision_tree_grid.csv
+.env
+.DS_Store
