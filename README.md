@@ -74,7 +74,7 @@ streamlit run app.py                 # http://localhost:8501
 
 The app loads `models/catboost_model.cbm` from the repository, so it runs fully offline. If that file is absent it downloads the model from the Hugging Face Hub (`WATTWISE_MODEL_REPO`, optional `WATTWISE_MODEL_REVISION`); `WATTWISE_MODEL_PATH` overrides both.
 
-`models/decision_tree.joblib` is git-ignored; `python -m src.train` recreates it.
+`models/decision_tree.joblib` is git-ignored; `python -m src.train` recreates it. Reproducibility was verified: re-running the pipeline reproduces all metrics and reports exactly, and the retrained CatBoost gives identical predictions (the `.cbm` bytes differ slightly).
 
 ## Docker
 

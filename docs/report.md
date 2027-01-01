@@ -82,6 +82,7 @@ their join keys, timing and availability at inference time were not verified.
 - **Metrics:** MAE, RMSE, R². Uncertainty: paired household-level bootstrap (2,000 resamples) of the MAE difference.
 - **Household-holdout check:** 813 households (20%) excluded from fitting, evaluated on the same later months.
 - Seed 42 throughout; predictions clipped at 0 kWh.
+- **Reproducibility (verified):** re-running `src.train`, `src.evaluate` and `src.explain` from the raw CSV reproduced every report, metric table, Optuna trial table and figure exactly, and the retrained CatBoost model gave identical predictions on all 12,056 test rows (max difference 0 kWh); the `.cbm` files differ only at the byte level.
 
 ## 6. Model selection and tuning
 
