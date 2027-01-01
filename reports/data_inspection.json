@@ -1,0 +1,230 @@
+{
+  "file": "data/raw/data/consumption_data/non_smart_meter/monthly_consumption.csv",
+  "sha256": "3453dcf06b584582392b002a2f583fc3bca7d388d2bbaec8b825dcc264992906",
+  "rows": 101575,
+  "columns": [
+    "household_id",
+    "month",
+    "consumption"
+  ],
+  "month_format": {
+    "unparseable_dates": 0,
+    "all_month_end": true,
+    "min": "2022-10-31",
+    "max": "2024-10-31",
+    "distinct_months": 25
+  },
+  "consumption_parsing": {
+    "blank_values": 590,
+    "values_with_thousands_separator": 57,
+    "unparseable_after_comma_removal": 0,
+    "unparseable_examples": []
+  },
+  "consumption_stats": {
+    "valid_values": 100985,
+    "negative": 0,
+    "zero": 2332,
+    "non_integer": 0,
+    "describe": {
+      "count": 100985.0,
+      "mean": 122.14412041392286,
+      "std": 122.21792158438919,
+      "min": 0.0,
+      "1%": 0.0,
+      "5%": 10.0,
+      "50%": 96.0,
+      "95%": 306.0,
+      "99%": 577.0,
+      "99.9%": 1390.1440000000293,
+      "max": 3025.0
+    }
+  },
+  "duplicates": {
+    "duplicate_household_month": 0,
+    "fully_duplicated_rows": 0
+  },
+  "coverage": {
+    "households": 4063,
+    "months": 25,
+    "expected_rows_if_complete_grid": 101575,
+    "missing_household_month_rows": 0,
+    "household_id_format_sample": [
+      "ID0001",
+      "ID0001",
+      "ID0001"
+    ]
+  },
+  "missingness": {
+    "missing_or_unparseable_cells": 590,
+    "valid_months_per_household": {
+      "min": 5,
+      "median": 25.0,
+      "households_with_all_months_valid": 3898,
+      "households_with_fewer_than_12_valid": 8
+    },
+    "longest_missing_run_per_household": {
+      "max": 20
+    }
+  },
+  "zero_consumption": {
+    "households_with_any_zero": 437,
+    "households_with_all_valid_values_zero": 15,
+    "households_with_zero_run_ge_3": 171
+  },
+  "monthly_summary": {
+    "2022-10-31": {
+      "valid": 4021,
+      "median": 100.0,
+      "mean": 120.78736632678438
+    },
+    "2022-11-30": {
+      "valid": 4034,
+      "median": 99.0,
+      "mean": 118.03767972235994
+    },
+    "2022-12-31": {
+      "valid": 4040,
+      "median": 95.0,
+      "mean": 114.04653465346534
+    },
+    "2023-01-31": {
+      "valid": 4049,
+      "median": 92.0,
+      "mean": 113.25660656952334
+    },
+    "2023-02-28": {
+      "valid": 4059,
+      "median": 91.0,
+      "mean": 110.6469573786647
+    },
+    "2023-03-31": {
+      "valid": 4048,
+      "median": 86.0,
+      "mean": 107.0713932806324
+    },
+    "2023-04-30": {
+      "valid": 4053,
+      "median": 98.0,
+      "mean": 121.58425857389588
+    },
+    "2023-05-31": {
+      "valid": 4054,
+      "median": 99.0,
+      "mean": 123.72964972866305
+    },
+    "2023-06-30": {
+      "valid": 4051,
+      "median": 101.0,
+      "mean": 128.6595902246359
+    },
+    "2023-07-31": {
+      "valid": 4050,
+      "median": 95.0,
+      "mean": 122.58172839506173
+    },
+    "2023-08-31": {
+      "valid": 4039,
+      "median": 100.0,
+      "mean": 126.62490715523644
+    },
+    "2023-09-30": {
+      "valid": 4041,
+      "median": 97.0,
+      "mean": 125.41499628804752
+    },
+    "2023-10-31": {
+      "valid": 4036,
+      "median": 89.0,
+      "mean": 109.77428146679881
+    },
+    "2023-11-30": {
+      "valid": 4038,
+      "median": 92.0,
+      "mean": 114.48538880633977
+    },
+    "2023-12-31": {
+      "valid": 4030,
+      "median": 90.0,
+      "mean": 113.89826302729529
+    },
+    "2024-01-31": {
+      "valid": 4036,
+      "median": 93.0,
+      "mean": 117.24157581764123
+    },
+    "2024-02-29": {
+      "valid": 4037,
+      "median": 93.0,
+      "mean": 120.01857815209314
+    },
+    "2024-03-31": {
+      "valid": 4038,
+      "median": 95.0,
+      "mean": 124.68870728083209
+    },
+    "2024-04-30": {
+      "valid": 4035,
+      "median": 104.0,
+      "mean": 138.1729863692689
+    },
+    "2024-05-31": {
+      "valid": 4036,
+      "median": 104.0,
+      "mean": 136.7998017839445
+    },
+    "2024-06-30": {
+      "valid": 4037,
+      "median": 97.0,
+      "mean": 127.78622739658162
+    },
+    "2024-07-31": {
+      "valid": 4032,
+      "median": 98.0,
+      "mean": 124.70114087301587
+    },
+    "2024-08-31": {
+      "valid": 4033,
+      "median": 101.0,
+      "mean": 130.4582196875775
+    },
+    "2024-09-30": {
+      "valid": 4029,
+      "median": 100.0,
+      "mean": 130.81062298337056
+    },
+    "2024-10-31": {
+      "valid": 4029,
+      "median": 104.0,
+      "mean": 132.4626458178208
+    }
+  },
+  "window_feasibility": {
+    "n_lags": 3,
+    "samples_per_target_month": {
+      "2023-01-31": 4007,
+      "2023-02-28": 4021,
+      "2023-03-31": 4020,
+      "2023-04-30": 4026,
+      "2023-05-31": 4035,
+      "2023-06-30": 4034,
+      "2023-07-31": 4041,
+      "2023-08-31": 4032,
+      "2023-09-30": 4031,
+      "2023-10-31": 4026,
+      "2023-11-30": 4024,
+      "2023-12-31": 4016,
+      "2024-01-31": 4016,
+      "2024-02-29": 4019,
+      "2024-03-31": 4020,
+      "2024-04-30": 4024,
+      "2024-05-31": 4024,
+      "2024-06-30": 4025,
+      "2024-07-31": 4021,
+      "2024-08-31": 4022,
+      "2024-09-30": 4019,
+      "2024-10-31": 4015
+    },
+    "total_samples_complete_windows": 88518,
+    "lag1_pearson_correlation_valid_pairs": 0.9260265543281413
+  }
+}
