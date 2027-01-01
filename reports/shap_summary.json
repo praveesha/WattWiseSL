@@ -1,0 +1,31 @@
+{
+  "n_rows": 12056,
+  "base_value_kwh": 119.22743797243766,
+  "additivity_max_abs_error_kwh": 1.1368683772161603e-12,
+  "mean_abs_shap_kwh_by_factor": {
+    "Last month": 43.65446770778116,
+    "3-month average": 21.29718830054675,
+    "Two months ago": 4.998205727959713,
+    "Time of year": 2.533546057231525,
+    "Three months ago": 2.1609330628985415,
+    "Month-to-month variability": 0.013981523302159866
+  },
+  "mean_abs_shap_kwh_by_raw_feature": {
+    "lag_1": 43.65446770778116,
+    "roll_mean_3": 21.29718830054675,
+    "lag_2": 4.998205727959713,
+    "month_sin": 2.8413865114278165,
+    "lag_3": 2.1609330628985415,
+    "month_cos": 0.3078404541962907,
+    "roll_std_3": 0.013981523302159866
+  },
+  "catboost_native_feature_importance_pct": {
+    "lag_1": 61.00050339973906,
+    "lag_2": 5.617535017664823,
+    "lag_3": 2.5600101602135195,
+    "roll_mean_3": 30.611675930852268,
+    "roll_std_3": 0.00015562030095850774,
+    "month_sin": 0.20022691581185853,
+    "month_cos": 0.009892955417534544
+  }
+}

@@ -1,0 +1,7 @@
+On average the model forecasts 119 kWh. For your inputs it forecasts 315 kWh, 196 kWh above that average.
+- Last month (336 kWh) raised the forecast by about 125 kWh.
+- 3-month average (303 kWh) raised the forecast by about 65 kWh.
+- Two months ago (277 kWh) raised the forecast by about 4 kWh.
+- Three months ago (297 kWh) raised the forecast by about 2 kWh.
+- Time of year (September) lowered the forecast by about 1 kWh.
+These effects describe how the model uses your numbers, not why your household uses energy. Related inputs such as last month and the 3-month average share credit.

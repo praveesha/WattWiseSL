@@ -4,7 +4,7 @@
 
 University Machine Learning & Pattern Recognition project. Supervised regression: given a household's recent monthly electricity consumption (kWh), predict its consumption for the next month.
 
-> **Status:** data pipeline, baseline, CatBoost model and evaluation are complete. SHAP explainability, the Streamlit app, Docker/Hugging Face deployment and CI are in progress.
+> **Status:** data pipeline, baseline, CatBoost model, evaluation and SHAP explainability are complete. The Streamlit app, Docker/Hugging Face deployment and CI are in progress.
 > **Public app:** _link will be added after deployment_
 
 ## Problem statement
@@ -45,6 +45,10 @@ Honest reading:
 - The test window covers 3 months, so it does not span a full seasonal cycle.
 - A household-holdout check (813 unseen households) gave similar accuracy to seen households. Full numbers are in `reports/evaluation.json`.
 
+## Explainability
+
+`python -m src.explain` computes exact TreeSHAP values with CatBoost's built-in support (no extra dependency) and verifies they are additive (base value + contributions = model output, max error ~1e-12 kWh). Outputs: `reports/shap_summary.json`, `reports/figures/shap_*.png`. On the test rows the mean |SHAP| effect is largest for last month's consumption (~43.7 kWh), then the 3-month average (~21.3), two months ago (~5.0), time of year (~2.5) and three months ago (~2.2); month-to-month variability is ~0. These describe how the model uses its inputs, not causes of consumption, and correlated inputs share credit. `src/explain.py` also produces the plain-language explanation shown in the app.
+
 ## Setup
 
 ```bash
@@ -69,6 +73,7 @@ src/features.py         shared feature definitions (training == inference)
 src/split.py            chronological and household-holdout splits
 src/train.py            baseline + Optuna-tuned CatBoost
 src/evaluate.py         metrics, bootstrap CIs, holdout check, figures
+src/explain.py          SHAP explanations (global, individual, plain language)
 tests/                  unit tests
 models/                 CatBoost .cbm, feature schema, selected hyperparameters
 reports/                data, training and evaluation outputs
@@ -93,6 +98,7 @@ flowchart LR
 - Unit (kWh) is assumed from context; the dataset documentation is inconsistent.
 - Predicts consumption, not the official bill. Forecasts are estimates.
 - Feature importance is not causal.
+- Tree models cannot extrapolate: CatBoost's forecast levels off near 1,180 kWh, so very-high-consumption households (actual values up to about 2,600 kWh in the test months) are under-predicted.
 
 ## Planned
 
