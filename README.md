@@ -4,8 +4,16 @@
 
 University Machine Learning & Pattern Recognition project. Supervised regression: given a household's recent monthly electricity consumption (kWh), predict its consumption for the next month.
 
-> **Status:** data pipeline, baseline, CatBoost model, evaluation, SHAP explainability and the Streamlit app are complete. Docker/Hugging Face deployment and CI are in progress.
-> **Public app:** _link will be added after deployment_
+> **Status:** data pipeline, baseline, CatBoost model, evaluation, SHAP explainability, the Streamlit app, Dockerfile and Hugging Face dataset/model repositories are complete. Public app hosting and CI are in progress.
+> **Public app:** _not deployed yet; see [Deployment](#deployment)_
+
+## Hugging Face repositories
+
+| Repository | Link |
+|---|---|
+| Dataset (CC BY 4.0 copy + card) | https://huggingface.co/datasets/praveesha/wattwise-sl-dataset |
+| Model (CatBoost `.cbm`, schema, metrics, model card) | https://huggingface.co/praveesha/wattwise-sl-model |
+| Space (Docker + Streamlit) | _not created: see [Deployment](#deployment)_ |
 
 ## Problem statement
 
@@ -66,11 +74,35 @@ The app loads `models/catboost_model.cbm` from the repository, so it runs fully 
 
 `models/decision_tree.joblib` is git-ignored; `python -m src.train` recreates it.
 
+## Docker
+
+```bash
+docker build -t wattwise-sl .
+docker run --rm -p 7860:7860 wattwise-sl      # http://localhost:7860
+```
+
+The image uses `requirements-app.txt` (inference only), bundles `models/catboost_model.cbm`, and serves Streamlit on `0.0.0.0:7860`.
+Without the bundled model it downloads it from the Hub (`WATTWISE_MODEL_REPO`, `WATTWISE_MODEL_REVISION`). _This image has not been built or run on the author's machine yet._
+
+## Deployment
+
+Publishing scripts (authenticate first with `huggingface-cli login`; tokens are never stored in the repo):
+
+```bash
+python scripts/publish_dataset.py   # dataset + card
+python scripts/publish_model.py     # model + card, prints the commit SHA to pin
+python scripts/publish_space.py     # Docker Space without the model file; pins the model commit
+```
+
+As of writing, Hugging Face requires a paid PRO plan to create **Docker Spaces** on a personal account
+([docs](https://huggingface.co/docs/hub/spaces-overview)), so `publish_space.py` is ready but has not been run and no public Space exists yet.
+The app runs locally with `streamlit run app.py` or Docker.
+
 ## Repository structure
 
 ```
 configs/config.yaml     seeds, split, search budgets
-scripts/                download_data.py, inspect_data.py
+scripts/                download_data.py, inspect_data.py, publish_dataset.py, publish_model.py, publish_space.py
 src/data.py             loading, validation, cleaning (counted, never silent)
 src/features.py         shared feature definitions (training == inference)
 src/split.py            chronological and household-holdout splits
@@ -107,7 +139,7 @@ flowchart LR
 
 ## Planned
 
-Dockerfile, Hugging Face dataset/model/Space repositories (`praveesha/wattwise-sl-*`), GitHub Actions CI.
+Public hosting, GitHub Actions CI.
 
 ## Attribution
 
