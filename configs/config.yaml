@@ -1,0 +1,33 @@
+seed: 42
+
+paths:
+  raw_csv: data/raw/data/consumption_data/non_smart_meter/monthly_consumption.csv
+  models_dir: models
+  reports_dir: reports
+
+# Chronological split, counted in *target* months (the last N target months go to each block).
+split:
+  val_months: 3
+  test_months: 3
+
+# Household-holdout check: these households are never used for fitting.
+holdout:
+  household_fraction: 0.2
+
+decision_tree:
+  max_depth: [3, 5, 7, 10, 15, 20]
+  min_samples_leaf: [5, 20, 50, 100, 200]
+
+catboost:
+  n_trials: 40
+  max_iterations: 2000
+  early_stopping_rounds: 100
+  loss_functions: ["RMSE", "MAE", "Huber:delta=50"]
+  loss_functions_relative: ["RMSE", "MAE", "Huber:delta=0.3"]  # label is a ratio, so delta is in ratio units
+  target_modes: ["absolute", "relative"]  # the mode with the lower validation MAE is kept
+
+huggingface:
+  username: praveesha
+  dataset_repo: wattwise-sl-dataset
+  model_repo: wattwise-sl-model
+  space_repo: wattwise-sl
