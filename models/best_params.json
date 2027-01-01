@@ -1,0 +1,48 @@
+{
+  "seed": 42,
+  "decision_tree": {
+    "max_depth": 7,
+    "min_samples_leaf": 20,
+    "val_mae": 21.214156068699445
+  },
+  "catboost": {
+    "depth": 2,
+    "learning_rate": 0.04876863919953071,
+    "l2_leaf_reg": 21.790871490219647,
+    "loss_function": "MAE",
+    "iterations": 308,
+    "val_mae": 20.186045775312902,
+    "target_mode": "absolute"
+  },
+  "catboost_val_mae_by_mode": {
+    "absolute": 20.186045775312902,
+    "relative": 20.885533424001668
+  },
+  "fit_on": "train+val",
+  "split": {
+    "train": {
+      "target_months": [
+        "2023-01-31",
+        "2024-04-30"
+      ],
+      "n_months": 16,
+      "rows": 64392
+    },
+    "val": {
+      "target_months": [
+        "2024-05-31",
+        "2024-07-31"
+      ],
+      "n_months": 3,
+      "rows": 12070
+    },
+    "test": {
+      "target_months": [
+        "2024-08-31",
+        "2024-10-31"
+      ],
+      "n_months": 3,
+      "rows": 12056
+    }
+  }
+}

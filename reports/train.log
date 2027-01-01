@@ -1,0 +1,9 @@
+2027-01-01 21:36:46,806 Split: {"train": {"target_months": ["2023-01-31", "2024-04-30"], "n_months": 16, "rows": 64392}, "val": {"target_months": ["2024-05-31", "2024-07-31"], "n_months": 3, "rows": 12070}, "test": {"target_months": ["2024-08-31", "2024-10-31"], "n_months": 3, "rows": 12056}}
+2027-01-01 21:36:46,806 Tuning DecisionTree baseline ...
+2027-01-01 21:36:50,173 Best tree {'max_depth': 7, 'min_samples_leaf': 20}  val MAE=21.214
+2027-01-01 21:36:50,173 Tuning CatBoost (absolute target) with Optuna (40 trials) ...
+2027-01-01 21:37:39,105   absolute: {'depth': 2, 'learning_rate': 0.04876863919953071, 'l2_leaf_reg': 21.790871490219647, 'loss_function': 'MAE'} iterations=308 val MAE=20.186
+2027-01-01 21:37:39,106 Tuning CatBoost (relative target) with Optuna (40 trials) ...
+2027-01-01 21:38:25,536   relative: {'depth': 5, 'learning_rate': 0.16767510257004176, 'l2_leaf_reg': 1.9721610970573997, 'loss_function': 'MAE'} iterations=459 val MAE=20.886
+2027-01-01 21:38:25,537 Selected target mode: absolute
+2027-01-01 21:38:26,774 Saved models to models

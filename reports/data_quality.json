@@ -1,0 +1,58 @@
+{
+  "cleaning": {
+    "rows_in": 101575,
+    "unparseable_dates": 0,
+    "blank_consumption_to_nan": 590,
+    "thousands_separator_fixed": 57,
+    "unparseable_consumption_to_nan": 0,
+    "negative_consumption_to_nan": 0,
+    "exact_duplicate_rows_removed": 0,
+    "conflicting_duplicates": 0,
+    "rows_out": 101575,
+    "nan_consumption_rows": 590,
+    "zero_consumption_rows": 2332
+  },
+  "grid": {
+    "households": 4063,
+    "months": 25,
+    "first_month": "2022-10-31",
+    "last_month": "2024-10-31",
+    "grid_cells": 101575,
+    "household_months_absent_from_file": 0,
+    "nan_cells_in_grid": 590
+  },
+  "supervised_frame": {
+    "candidate_rows": 89386,
+    "dropped_target_missing": 496,
+    "dropped_lag_missing_target_present": 372,
+    "retained_rows": 88518,
+    "first_target_month": "2023-01-31",
+    "last_target_month": "2024-10-31"
+  },
+  "split": {
+    "train": {
+      "target_months": [
+        "2023-01-31",
+        "2024-04-30"
+      ],
+      "n_months": 16,
+      "rows": 64392
+    },
+    "val": {
+      "target_months": [
+        "2024-05-31",
+        "2024-07-31"
+      ],
+      "n_months": 3,
+      "rows": 12070
+    },
+    "test": {
+      "target_months": [
+        "2024-08-31",
+        "2024-10-31"
+      ],
+      "n_months": 3,
+      "rows": 12056
+    }
+  }
+}

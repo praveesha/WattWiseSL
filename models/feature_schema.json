@@ -1,0 +1,16 @@
+{
+  "features": [
+    "lag_1",
+    "lag_2",
+    "lag_3",
+    "roll_mean_3",
+    "roll_std_3",
+    "month_sin",
+    "month_cos"
+  ],
+  "n_lags": 3,
+  "target": "consumption (kWh) of the month after the last observed month",
+  "catboost_target_mode": "absolute",
+  "relative_mode_note": "model predicts target / max(roll_mean_3, 1); multiply by that scale to get kWh",
+  "prediction_post_processing": "clip at 0"
+}
