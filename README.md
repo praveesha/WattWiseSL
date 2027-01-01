@@ -1,10 +1,12 @@
 # WattWise SL
 
+[![CI](https://github.com/praveesha/WattWiseSL/actions/workflows/ci.yml/badge.svg)](https://github.com/praveesha/WattWiseSL/actions/workflows/ci.yml)
+
 **An Explainable Machine Learning Application for Household Electricity Consumption Forecasting and Energy Behaviour Intelligence in Sri Lanka.**
 
 University Machine Learning & Pattern Recognition project. Supervised regression: given a household's recent monthly electricity consumption (kWh), predict its consumption for the next month.
 
-> **Status:** data pipeline, baseline, CatBoost model, evaluation, SHAP explainability, the Streamlit app, Dockerfile and Hugging Face dataset/model repositories are complete. Public app hosting and CI are in progress.
+> **Status:** data pipeline, baseline, CatBoost model, evaluation, SHAP explainability, the Streamlit app, Dockerfile, CI and Hugging Face dataset/model repositories are complete. Public app hosting is pending. Report material: [docs/report.md](docs/report.md).
 > **Public app:** _not deployed yet; see [Deployment](#deployment)_
 
 ## Hugging Face repositories
@@ -66,7 +68,7 @@ python scripts/download_data.py      # fetches ~2 MB from Zenodo, verifies the c
 python scripts/inspect_data.py       # data quality report -> reports/data_inspection.json
 python -m src.train                  # tune + train -> models/, reports/
 python -m src.evaluate               # test metrics, plots -> reports/
-pytest -q tests
+pytest -q tests                      # 33 tests: features, prediction, explainability, app, consistency
 streamlit run app.py                 # http://localhost:8501
 ```
 
@@ -82,7 +84,7 @@ docker run --rm -p 7860:7860 wattwise-sl      # http://localhost:7860
 ```
 
 The image uses `requirements-app.txt` (inference only), bundles `models/catboost_model.cbm`, and serves Streamlit on `0.0.0.0:7860`.
-Without the bundled model it downloads it from the Hub (`WATTWISE_MODEL_REPO`, `WATTWISE_MODEL_REVISION`). _This image has not been built or run on the author's machine yet._
+Without the bundled model it downloads it from the Hub (`WATTWISE_MODEL_REPO`, `WATTWISE_MODEL_REVISION`). CI builds this image and checks Streamlit's health endpoint on every push.
 
 ## Deployment
 
@@ -118,7 +120,9 @@ src/evaluate.py         metrics, bootstrap CIs, holdout check, figures
 src/predict.py          input validation, forecast and explanation for the app
 app.py                  Streamlit interface (presentation only)
 src/explain.py          SHAP explanations (global, individual, plain language)
-tests/                  unit tests
+tests/                  unit, app and consistency tests
+.github/workflows/     ci.yml (tests + Docker build), train.yml (manual full training run)
+docs/report.md          university report material
 models/                 CatBoost .cbm, feature schema, selected hyperparameters
 reports/                data, training and evaluation outputs
 ```
@@ -146,7 +150,7 @@ flowchart LR
 
 ## Planned
 
-Public hosting, GitHub Actions CI.
+Public hosting on Streamlit Community Cloud; automated model publishing from CI using repository secrets.
 
 ## Attribution
 
