@@ -95,7 +95,14 @@ python scripts/publish_space.py     # Docker Space without the model file; pins 
 ```
 
 As of writing, Hugging Face requires a paid PRO plan to create **Docker Spaces** on a personal account
-([docs](https://huggingface.co/docs/hub/spaces-overview)), so `publish_space.py` is ready but has not been run and no public Space exists yet.
+([docs](https://huggingface.co/docs/hub/spaces-overview)), so `publish_space.py` is ready but has not been run and no Hugging Face Space exists.
+
+**Public hosting: Streamlit Community Cloud (free).** The repository is deployable as-is (a clean clone passes all tests; the model is bundled in `models/`):
+1. Sign in at https://share.streamlit.io with GitHub and choose **Create app**.
+2. Repository `praveesha/WattWiseSL`, branch `main`, main file `app.py`.
+3. Under **Advanced settings** select **Python 3.11**, then **Deploy**.
+4. Put the resulting URL in the "Public app" line at the top of this README.
+
 The app runs locally with `streamlit run app.py` or Docker.
 
 ## Repository structure
