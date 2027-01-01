@@ -4,7 +4,7 @@
 
 University Machine Learning & Pattern Recognition project. Supervised regression: given a household's recent monthly electricity consumption (kWh), predict its consumption for the next month.
 
-> **Status:** data pipeline, baseline, CatBoost model, evaluation and SHAP explainability are complete. The Streamlit app, Docker/Hugging Face deployment and CI are in progress.
+> **Status:** data pipeline, baseline, CatBoost model, evaluation, SHAP explainability and the Streamlit app are complete. Docker/Hugging Face deployment and CI are in progress.
 > **Public app:** _link will be added after deployment_
 
 ## Problem statement
@@ -59,7 +59,10 @@ python scripts/inspect_data.py       # data quality report -> reports/data_inspe
 python -m src.train                  # tune + train -> models/, reports/
 python -m src.evaluate               # test metrics, plots -> reports/
 pytest -q tests
+streamlit run app.py                 # http://localhost:8501
 ```
+
+The app loads `models/catboost_model.cbm` from the repository, so it runs fully offline. If that file is absent it downloads the model from the Hugging Face Hub (`WATTWISE_MODEL_REPO`, optional `WATTWISE_MODEL_REVISION`); `WATTWISE_MODEL_PATH` overrides both.
 
 `models/decision_tree.joblib` is git-ignored; `python -m src.train` recreates it.
 
@@ -73,6 +76,8 @@ src/features.py         shared feature definitions (training == inference)
 src/split.py            chronological and household-holdout splits
 src/train.py            baseline + Optuna-tuned CatBoost
 src/evaluate.py         metrics, bootstrap CIs, holdout check, figures
+src/predict.py          input validation, forecast and explanation for the app
+app.py                  Streamlit interface (presentation only)
 src/explain.py          SHAP explanations (global, individual, plain language)
 tests/                  unit tests
 models/                 CatBoost .cbm, feature schema, selected hyperparameters
@@ -88,7 +93,7 @@ flowchart LR
     C --> D[train.py: DecisionTree, CatBoost + Optuna]
     D --> E[models/ .cbm + schema]
     E --> F[evaluate.py: chronological test, holdout]
-    E --> G[Streamlit app - planned]
+    E --> G[app.py Streamlit]
     C --> G
 ```
 
@@ -102,7 +107,7 @@ flowchart LR
 
 ## Planned
 
-SHAP explanations, Streamlit app, Dockerfile, Hugging Face dataset/model/Space repositories (`praveesha/wattwise-sl-*`), GitHub Actions CI.
+Dockerfile, Hugging Face dataset/model/Space repositories (`praveesha/wattwise-sl-*`), GitHub Actions CI.
 
 ## Attribution
 
