@@ -1,0 +1,51 @@
+name: Train and evaluate (manual)
+
+# Full, slower pipeline: downloads the public dataset, retrains and re-evaluates, uploads the artifacts for review.
+# Nothing is published automatically; review the artifacts before running scripts/publish_model.py yourself.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Download dataset (checksum verified)
+        run: python scripts/download_data.py
+
+      - name: Inspect data
+        run: python scripts/inspect_data.py
+
+      - name: Train
+        run: python -m src.train
+
+      - name: Evaluate
+        env:
+          MPLBACKEND: Agg
+        run: python -m src.evaluate
+
+      - name: Explain
+        env:
+          MPLBACKEND: Agg
+        run: python -m src.explain
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wattwise-artifacts
+          path: |
+            models/
+            reports/
